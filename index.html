@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sastralic - Minecraft Player Tier List</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F121A;
+            color: #d1d1d1;
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        .header {
+            background-color: #1a1e27;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo a {
+            color: #4DD0E1;
+            font-size: 2em;
+            font-weight: 900;
+            text-decoration: none;
+            text-shadow: 0 0 8px rgba(77, 208, 225, 0.4);
+        }
+        
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .main-nav a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .main-nav a:hover, .main-nav a.active {
+            color: #ffffff;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: #4DD0E1;
+            transition: width 0.3s;
+        }
+        
+        .main-nav a:hover::after, .main-nav a.active::after {
+            width: 100%;
+        }
+        
+        .nav-action {
+            background-color: #4DD0E1;
+            color: #1a1b27;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-action:hover {
+            background-color: #64D7E7;
+            box-shadow: 0 0 10px rgba(77, 208, 225, 0.6);
+        }
+        
+        /* Main Content */
+        .main-content {
+            width: 95%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+        
+        .container {
+            background-color: #1a1e27;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            padding: 30px;
+        }
+        
+        /* Filter Controls - Enhanced Design */
+        .filter-section {
+            background: linear-gradient(135deg, #1a1e27, #242730);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2d313c;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4DD0E1, #64D7E7, #4DD0E1);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .filter-title {
+            color: #4DD0E1;
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-title::before {
+            content: '⚙️';
+            font-size: 1.1em;
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .filter-label {
+            color: #4DD0E1;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .filter-label::before {
+            font-size: 1.1em;
+        }
+        
+        .tier-label::before {
+            content: '🏆';
+        }
+        
+        .region-label::before {
+            content: '🌍';
+        }
+        
+        .filter-select {
+            background-color: #242730;
+            border: 1px solid #3e4451;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 0.95em;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .filter-select:hover {
+            border-color: #4DD0E1;
+            box-shadow: 0 0 8px rgba(77, 208, 225, 0.3);
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #4DD0E1;
+            box-shadow: 0 0 12px rgba(77, 208, 225, 0.5);
+        }
+        
+        .filter-select option {
+            background-color: #242730;
+            color: #ffffff;
+            padding: 8px;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #4DD0E1, #64D7E7);
+            color: #1a1b27;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(77, 208, 225, 0.3);
+            margin-top: 24px;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(77, 208, 225, 0.4);
+        }
+        
+        .reset-btn::before {
+            content: '🔄';
+        }
+        
+        /* Sub Menu */
+        .sub-menu {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #2d313c;
+            overflow-x: auto;
+        }
+        
+        .sub-menu-item {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: #a0a0a0;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .sub-menu-item:hover, .sub-menu-item.active {
+            color: #ffffff;
+            border-bottom: 3px solid #4DD0E1;
+        }
+        
+        /* Tier Table */
+        .tier-table-wrapper {
+            overflow-x: auto;
+        }
+        
+        .tier-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        .tier-table th {
+            padding: 15px 10px;
+            color: #8c96a3;
+            text-align: left;
+            border-bottom: 1px solid #2d313c;
+        }
+        
+        .tier-table td {
+            padding: 12px 10px;
+            border-top: 1px solid #2d313c;
+        }
+        
+        .player-row:hover {
+            background-color: #242730;
+            cursor: pointer;
+        }
+        
+        .rank-cell {
+            font-size: 1.2em;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .rank-1, .rank-2, .rank-3 {
+            background: linear-gradient(135deg, #FFD700, #F2C75A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .player-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .player-avatar {
+            width: 35px;
+            height: 35px;
+            background-color: #61afef;
+            border-radius: 4px;
+            margin-right: 10px;
+            border: 2px solid #4DD0E1;
+        }
+        
+        .player-details .name {
+            font-weight: 700;
+            color: #ffffff;
+        }
+        
+        .player-details .score {
+            font-size: 0.85em;
+            color: #8c96a3;
+        }
+        
+        .region-tag {
+            background-color: #d84315;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7em;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .region-tag.eu { background-color: #1565c0; }
+        .region-tag.as { background-color: #795548; }
+        
+        .tiers-icons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .tier-icon {
+            font-size: 1.1em;
+            padding: 4px;
+            border-radius: 4px;
+            background-color: #3e4451;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-edit {
+            background-color: #4DD0E1;
+            color: #1a1b27;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8em;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit:hover {
+            background-color: #64D7E7;
+            box-shadow: 0 0 8px rgba(77, 208, 225, 0.6);
+        }
+        
+        .btn-delete {
+            background-color: #f44336;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8em;
+            transition: all 0.3s;
+        }
+        
+        .btn-delete:hover {
+            background-color: #ff5722;
+            box-shadow: 0 0 8px rgba(244, 67, 54, 0.6);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            color: #4DD0E1;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background-color: #242730;
+            border: 1px solid #3e4451;
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 4px;
+            width: 100%;
+        }
+        
+        .btn {
+            background-color: #4DD0E1;
+            color: #1a1b27;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #64D7E7;
+            box-shadow: 0 0 15px rgba(77, 208, 225, 0.8);
+        }
+        
+        .btn-secondary {
+            background-color: #3e4451;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #4a5160;
+        }
+        
+        /* Delete Confirmation Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .modal-content {
+            background-color: #1a1e27;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .modal-title {
+            color: #f44336;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-title::before {
+            content: '⚠️';
+        }
+        
+        .modal-message {
+            margin-bottom: 20px;
+            color: #d1d1d1;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn-cancel {
+            background-color: #3e4451;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-cancel:hover {
+            background-color: #4a5160;
+        }
+        
+        .btn-confirm-delete {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-confirm-delete:hover {
+            background-color: #ff5722;
+            box-shadow: 0 0 8px rgba(244, 67, 54, 0.6);
+        }
+        
+        /* Edit Form */
+        .edit-form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .edit-form-section {
+            background: linear-gradient(135deg, #1a1e27, #242730);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #2d313c;
+        }
+        
+        .edit-form-title {
+            color: #4DD0E1;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .edit-form-title::before {
+            content: '✏️';
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-field {
+            flex: 1;
+        }
+        
+        /* Utility Classes */
+        .hidden { display: none; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main-content {
+                width: 98%;
+                margin: 15px auto;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                min-width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo"><a id="nav-home">SASTRALIC</a></div>
+        
+        <div class="main-nav">
+            <a id="nav-tier" class="active">Home</a>
+            <a id="nav-info">List Pemain</a>
+            <a href="#">Rankings</a>
+            <a href="#">Turnamen</a>
+        </div>
+        
+        <span class="nav-action" id="nav-add-player">+ Tambah Pemain</span>
+    </div>
+    
+    <div class="main-content" id="section-tier">
+        <div class="sub-menu">
+            <span class="sub-menu-item active" data-mode="overall">Overall</span>
+            <span class="sub-menu-item" data-mode="vanilla">Vanilla</span>
+            <span class="sub-menu-item" data-mode="uhc">UHC</span>
+            <span class="sub-menu-item" data-mode="crystal">Crystal PvP</span>
+            <span class="sub-menu-item" data-mode="axe">Axe PvP</span>
+        </div>
+        
+        <!-- Enhanced Filter Section -->
+        <div class="filter-section">
+            <div class="filter-title">Filter Pemain</div>
+            
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label class="filter-label tier-label">Tier</label>
+                    <select id="filter-tier" class="filter-select">
+                        <option value="all">Semua Tier</option>
+                        <option value="S">🏆 Tier S</option>
+                        <option value="A">⭐ Tier A</option>
+                        <option value="B">🛡️ Tier B</option>
+                        <option value="C">✅ Tier C</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label region-label">Region</label>
+                    <select id="filter-region" class="filter-select">
+                        <option value="all">Semua Region</option>
+                        <option value="NA">🌎 NA (Amerika Utara)</option>
+                        <option value="EU">🌍 EU (Eropa)</option>
+                        <option value="AS">🌏 AS (Asia)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="reset-filters" class="reset-btn">Reset Filter</button>
+        </div>
+        
+        <div class="container tier-table-wrapper">
+            <table class="tier-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 25%;">PLAYER</th>
+                        <th style="width: 10%;">REGION</th>
+                        <th style="width: 15%;">TIER</th>
+                        <th style="width: 15%;">SCORE</th>
+                        <th style="width: 20%;">AKSI</th>
+                    </tr>
+                </thead>
+                <tbody id="player-table-body">
+                    <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="main-content hidden" id="section-info">
+        <div class="container">
+            <h2 style="color: #4DD0E1; margin-bottom: 15px;">📜 Daftar Pemain</h2>
+            <p style="color: #a0a0a0; margin-bottom: 20px;">Daftar semua pemain yang terdaftar di Sastralic.</p>
+            
+            <div id="player-list">
+                <!-- Data akan diisi oleh JavaScript -->
+            </div>
+            
+            <button class="btn" style="margin-top: 15px; width: 100%;">Cari Pemain Lain</button>
+        </div>
+    </div>
+
+    <div class="main-content hidden" id="section-add-player">
+        <div class="container">
+            <h2 style="color: #4DD0E1; margin-bottom: 20px;">✍️ Tambah Pemain Baru</h2>
+            
+            <form id="player-input-form">
+                <div class="form-group">
+                    <label for="ign">Nama Pemain:</label>
+                    <input type="text" id="ign" required placeholder="Masukkan nama pemain">
+                </div>
+                
+                <div class="form-group">
+                    <label for="region">Region:</label>
+                    <select id="region" required>
+                        <option value="" disabled selected>Pilih Region</option>
+                        <option value="NA">NA (Amerika Utara)</option>
+                        <option value="EU">EU (Eropa)</option>
+                        <option value="AS">AS (Asia)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mode">Mode Game:</label>
+                    <select id="mode" required>
+                        <option value="" disabled selected>Pilih Mode</option>
+                        <option value="vanilla">Vanilla</option>
+                        <option value="uhc">UHC</option>
+                        <option value="crystal">Crystal PvP</option>
+                        <option value="axe">Axe PvP</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tier-select">Tier:</label>
+                    <select id="tier-select" required>
+                        <option value="" disabled selected>Pilih Tier</option>
+                        <option value="S">S</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="score">Score:</label>
+                    <input type="number" id="score" required placeholder="Masukkan poin" min="0">
+                </div>
+                
+                <button type="submit" class="btn">Tambah Pemain</button>
+                <p id="form-message" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content hidden" id="section-edit-player">
+        <div class="container">
+            <div class="edit-form-container">
+                <h2 class="edit-form-title">Edit Data Pemain</h2>
+                
+                <div class="edit-form-section">
+                    <h3 style="color: #4DD0E1; margin-bottom: 15px;">Informasi Dasar</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="edit-ign">Nama Pemain:</label>
+                            <input type="text" id="edit-ign" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="edit-region">Region:</label>
+                            <select id="edit-region" required>
+                                <option value="NA">NA (Amerika Utara)</option>
+                                <option value="EU">EU (Eropa)</option>
+                                <option value="AS">AS (Asia)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="edit-mode">Mode Game:</label>
+                            <select id="edit-mode" required>
+                                <option value="vanilla">Vanilla</option>
+                                <option value="uhc">UHC</option>
+                                <option value="crystal">Crystal PvP</option>
+                                <option value="axe">Axe PvP</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="edit-score">Score:</label>
+                            <input type="number" id="edit-score" required min="0">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="edit-form-section">
+                    <h3 style="color: #4DD0E1; margin-bottom: 15px;">Tier Settings</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="edit-tier">Tier:</label>
+                            <select id="edit-tier" required>
+                                <option value="S">S - Elite</option>
+                                <option value="A">A - Advanced</option>
+                                <option value="B">B - Intermediate</option>
+                                <option value="C">C - Beginner</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="edit-tier-icon">Tier Icon:</label>
+                            <select id="edit-tier-icon" required>
+                                <option value="🏆">🏆 - Emas (Tier S)</option>
+                                <option value="⭐">⭐ - Perak (Tier A)</option>
+                                <option value="🛡️">🛡️ - Perunggu (Tier B)</option>
+                                <option value="✅">✅ - Hijau (Tier C)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="edit-form-section">
+                    <h3 style="color: #4DD0E1; margin-bottom: 15px;">Region Settings</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="edit-region-color">Warna Region:</label>
+                            <select id="edit-region-color" required>
+                                <option value="#d84315">Merah - NA</option>
+                                <option value="#1565c0">Biru - EU</option>
+                                <option value="#795548">Coklat - AS</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="edit-player-color">Warna Avatar:</label>
+                            <input type="color" id="edit-player-color" value="#61afef">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button type="button" id="update-player" class="btn">Update Pemain</button>
+                    <button type="button" id="cancel-edit" class="btn-secondary">Batal</button>
+                </div>
+                <p id="edit-message" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 class="modal-title">Hapus Pemain</h2>
+            <p class="modal-message" id="delete-message">Apakah Anda yakin ingin menghapus pemain ini?</p>
+            <div class="modal-actions">
+                <button id="cancel-delete" class="btn-cancel">Batal</button>
+                <button id="confirm-delete" class="btn-confirm-delete">Hapus</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Data pemain per mode game
+        const playerData = {
+            overall: [
+                {
+                    rank: 1,
+                    name: "Marlowww",
+                    score: "405 points",
+                    region: "NA",
+                    tier: "S",
+                    tierIcon: "🏆",
+                    color: "#61afef"
+                },
+                {
+                    rank: 2,
+                    name: "ItzRealMe",
+                    score: "330 points",
+                    region: "NA",
+                    tier: "A",
+                    tierIcon: "⭐",
+                    color: "#ff9800"
+                },
+                {
+                    rank: 3,
+                    name: "Swight",
+                    score: "290 points",
+                    region: "EU",
+                    tier: "A",
+                    tierIcon: "⭐",
+                    color: "#4caf50"
+                },
+                {
+                    rank: 4,
+                    name: "coldified",
+                    score: "256 points",
+                    region: "EU",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#f44336"
+                },
+                {
+                    rank: 5,
+                    name: "G_N0VA",
+                    score: "220 points",
+                    region: "AS",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#2196F3"
+                }
+            ],
+            vanilla: [
+                {
+                    rank: 1,
+                    name: "ItzRealMe",
+                    score: "350 points",
+                    region: "NA",
+                    tier: "S",
+                    tierIcon: "🏆",
+                    color: "#ff9800"
+                },
+                {
+                    rank: 2,
+                    name: "PvPKing77",
+                    score: "280 points",
+                    region: "EU",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#009688"
+                },
+                {
+                    rank: 3,
+                    name: "TigerLee",
+                    score: "245 points",
+                    region: "AS",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#795548"
+                },
+                {
+                    rank: 4,
+                    name: "BlockExpert",
+                    score: "190 points",
+                    region: "EU",
+                    tier: "C",
+                    tierIcon: "✅",
+                    color: "#607D8B"
+                },
+                {
+                    rank: 5,
+                    name: "Marlowww",
+                    score: "180 points",
+                    region: "NA",
+                    tier: "C",
+                    tierIcon: "✅",
+                    color: "#61afef"
+                }
+            ],
+            uhc: [
+                {
+                    rank: 1,
+                    name: "Marlowww",
+                    score: "420 points",
+                    region: "NA",
+                    tier: "S",
+                    tierIcon: "🏆",
+                    color: "#61afef"
+                },
+                {
+                    rank: 2,
+                    name: "SkyHopps",
+                    score: "310 points",
+                    region: "NA",
+                    tier: "A",
+                    tierIcon: "⭐",
+                    color: "#9C27B0"
+                },
+                {
+                    rank: 3,
+                    name: "ItzRealMe",
+                    score: "295 points",
+                    region: "NA",
+                    tier: "A",
+                    tierIcon: "⭐",
+                    color: "#ff9800"
+                },
+                {
+                    rank: 4,
+                    name: "Swight",
+                    score: "270 points",
+                    region: "EU",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#4caf50"
+                },
+                {
+                    rank: 5,
+                    name: "coldified",
+                    score: "240 points",
+                    region: "EU",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#f44336"
+                }
+            ],
+            crystal: [
+                {
+                    rank: 1,
+                    name: "Swight",
+                    score: "380 points",
+                    region: "EU",
+                    tier: "S",
+                    tierIcon: "🏆",
+                    color: "#4caf50"
+                },
+                {
+                    rank: 2,
+                    name: "G_N0VA",
+                    score: "320 points",
+                    region: "AS",
+                    tier: "A",
+                    tierIcon: "⭐",
+                    color: "#2196F3"
+                },
+                {
+                    rank: 3,
+                    name: "Marlowww",
+                    score: "300 points",
+                    region: "NA",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#61afef"
+                },
+                {
+                    rank: 4,
+                    name: "PvPKing77",
+                    score: "260 points",
+                    region: "EU",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#009688"
+                },
+                {
+                    rank: 5,
+                    name: "ItzRealMe",
+                    score: "220 points",
+                    region: "NA",
+                    tier: "C",
+                    tierIcon: "✅",
+                    color: "#ff9800"
+                }
+            ],
+            axe: [
+                {
+                    rank: 1,
+                    name: "iTz_Boom",
+                    score: "340 points",
+                    region: "NA",
+                    tier: "A",
+                    tierIcon: "⭐",
+                    color: "#FFC107"
+                },
+                {
+                    rank: 2,
+                    name: "Swight",
+                    score: "310 points",
+                    region: "EU",
+                    tier: "A",
+                    tierIcon: "⭐",
+                    color: "#4caf50"
+                },
+                {
+                    rank: 3,
+                    name: "G_N0VA",
+                    score: "280 points",
+                    region: "AS",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#2196F3"
+                },
+                {
+                    rank: 4,
+                    name: "Marlowww",
+                    score: "250 points",
+                    region: "NA",
+                    tier: "B",
+                    tierIcon: "🛡️",
+                    color: "#61afef"
+                },
+                {
+                    rank: 5,
+                    name: "coldified",
+                    score: "210 points",
+                    region: "EU",
+                    tier: "C",
+                    tierIcon: "✅",
+                    color: "#f44336"
+                }
+            ]
+        };
+
+        // Elemen DOM
+        const sections = {
+            'tier': document.getElementById('section-tier'),
+            'info': document.getElementById('section-info'),
+            'add-player': document.getElementById('section-add-player'),
+            'edit-player': document.getElementById('section-edit-player')
+        };
+
+        const navHome = document.getElementById('nav-home');
+        const navTier = document.getElementById('nav-tier');
+        const navInfo = document.getElementById('nav-info');
+        const navAddPlayer = document.getElementById('nav-add-player');
+        const playerForm = document.getElementById('player-input-form');
+        const formMessage = document.getElementById('form-message');
+        
+        // Filter elements
+        const filterTier = document.getElementById('filter-tier');
+        const filterRegion = document.getElementById('filter-region');
+        const resetFilters = document.getElementById('reset-filters');
+        const subMenuItems = document.querySelectorAll('.sub-menu-item');
+        
+        // Delete modal elements
+        const deleteModal = document.getElementById('delete-modal');
+        const deleteMessage = document.getElementById('delete-message');
+        const cancelDeleteBtn = document.getElementById('cancel-delete');
+        const confirmDeleteBtn = document.getElementById('confirm-delete');
+        
+        // Edit form elements
+        const editIgn = document.getElementById('edit-ign');
+        const editRegion = document.getElementById('edit-region');
+        const editMode = document.getElementById('edit-mode');
+        const editScore = document.getElementById('edit-score');
+        const editTier = document.getElementById('edit-tier');
+        const editTierIcon = document.getElementById('edit-tier-icon');
+        const editRegionColor = document.getElementById('edit-region-color');
+        const editPlayerColor = document.getElementById('edit-player-color');
+        const updatePlayerBtn = document.getElementById('update-player');
+        const cancelEditBtn = document.getElementById('cancel-edit');
+        const editMessage = document.getElementById('edit-message');
+
+        // Variabel untuk mode aktif
+        let activeMode = 'overall';
+        let playerToDelete = null;
+        let playerToEdit = null;
+
+        // Fungsi untuk mengisi tabel pemain dengan filter
+        function populatePlayerTable() {
+            const tableBody = document.getElementById('player-table-body');
+            tableBody.innerHTML = '';
+            
+            // Dapatkan nilai filter
+            const selectedTier = filterTier.value;
+            const selectedRegion = filterRegion.value;
+            
+            // Dapatkan data pemain berdasarkan mode aktif
+            const players = playerData[activeMode];
+            
+            // Filter pemain
+            const filteredPlayers = players.filter(player => {
+                // Filter berdasarkan region
+                if (selectedRegion !== 'all' && player.region !== selectedRegion) {
+                    return false;
+                }
+                
+                // Filter berdasarkan tier
+                if (selectedTier !== 'all' && player.tier !== selectedTier) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Isi tabel dengan pemain yang telah difilter
+            filteredPlayers.forEach(player => {
+                const row = document.createElement('tr');
+                row.className = 'player-row';
+                
+                const rankClass = player.rank <= 3 ? `rank-${player.rank}` : '';
+                
+                row.innerHTML = `
+                    <td class="rank-cell ${rankClass}">${player.rank}.</td>
+                    <td>
+                        <div class="player-info">
+                            <span class="player-avatar" style="background-color: ${player.color};"></span>
+                            <div class="player-details">
+                                <div class="name">${player.name}</div>
+                                <div class="score">${getRankTitle(parseInt(player.score))}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="region-tag ${player.region.toLowerCase()}" style="background-color: ${getRegionColor(player.region)}">${player.region}</span></td>
+                    <td><span class="tier-icon">${player.tierIcon} ${player.tier}</span></td>
+                    <td>${player.score}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" data-player="${player.name}" data-mode="${activeMode}">Edit</button>
+                            <button class="btn-delete" data-player="${player.name}" data-mode="${activeMode}">Hapus</button>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Tambahkan event listener untuk tombol hapus
+            document.querySelectorAll('.btn-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const playerName = this.getAttribute('data-player');
+                    const mode = this.getAttribute('data-mode');
+                    showDeleteConfirmation(playerName, mode);
+                });
+            });
+            
+            // Tambahkan event listener untuk tombol edit
+            document.querySelectorAll('.btn-edit').forEach(button => {
+                button.addEventListener('click', function() {
+                    const playerName = this.getAttribute('data-player');
+                    const mode = this.getAttribute('data-mode');
+                    editPlayer(playerName, mode);
+                });
+            });
+            
+            // Tampilkan pesan jika tidak ada hasil
+            if (filteredPlayers.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="6" style="text-align: center; padding: 20px; color: #8c96a3;">
+                        Tidak ada pemain yang sesuai dengan filter yang dipilih.
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
+        }
+
+        // Fungsi untuk mendapatkan warna region
+        function getRegionColor(region) {
+            switch(region) {
+                case 'NA': return '#d84315';
+                case 'EU': return '#1565c0';
+                case 'AS': return '#795548';
+                default: return '#d84315';
+            }
+        }
+
+        // Fungsi untuk mendapatkan gelar berdasarkan poin
+        function getRankTitle(points) {
+            if (points >= 400) return "Combat Grandmaster";
+            if (points >= 300) return "Combat Master";
+            if (points >= 250) return "Combat Ace";
+            if (points >= 200) return "Regional Star";
+            if (points >= 150) return "Specialist";
+            if (points >= 100) return "High Potential";
+            if (points >= 50) return "Solid Performance";
+            return "Rising Star";
+        }
+
+        // Fungsi untuk mengisi daftar pemain
+        function populatePlayerList() {
+            const playerList = document.getElementById('player-list');
+            playerList.innerHTML = '';
+            
+            // Gabungkan semua pemain dari semua mode
+            const allPlayers = [];
+            for (const mode in playerData) {
+                allPlayers.push(...playerData[mode]);
+            }
+            
+            // Hapus duplikat berdasarkan nama
+            const uniquePlayers = [];
+            const playerNames = new Set();
+            
+            allPlayers.forEach(player => {
+                if (!playerNames.has(player.name)) {
+                    playerNames.add(player.name);
+                    uniquePlayers.push(player);
+                }
+            });
+            
+            // Urutkan berdasarkan nama
+            uniquePlayers.sort((a, b) => a.name.localeCompare(b.name));
+            
+            // Tampilkan daftar pemain
+            uniquePlayers.forEach(player => {
+                const playerDiv = document.createElement('div');
+                playerDiv.style.cssText = 'background-color: #242730; padding: 15px; border-radius: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #4DD0E1;';
+                
+                playerDiv.innerHTML = `
+                    <span style="font-weight: bold;">${player.name}</span>
+                    <span style="color: #8c96a3;">${player.region} | ${getRankTitle(parseInt(player.score))}</span>
+                `;
+                
+                playerList.appendChild(playerDiv);
+            });
+        }
+
+        // Fungsi untuk menampilkan konfirmasi hapus
+        function showDeleteConfirmation(playerName, mode) {
+            playerToDelete = { name: playerName, mode: mode };
+            deleteMessage.textContent = `Apakah Anda yakin ingin menghapus "${playerName}" dari mode ${mode}?`;
+            deleteModal.classList.remove('hidden');
+        }
+
+        // Fungsi untuk menghapus pemain
+        function deletePlayer() {
+            if (!playerToDelete) return;
+            
+            const { name, mode } = playerToDelete;
+            
+            // Cari indeks pemain dalam array
+            const playerIndex = playerData[mode].findIndex(player => player.name === name);
+            
+            if (playerIndex !== -1) {
+                // Hapus pemain dari array
+                playerData[mode].splice(playerIndex, 1);
+                
+                // Perbarui peringkat pemain yang tersisa
+                updatePlayerRanks(mode);
+                
+                // Perbarui tampilan
+                populatePlayerTable();
+                populatePlayerList();
+                
+                // Tampilkan pesan sukses
+                showNotification(`Pemain "${name}" berhasil dihapus dari mode ${mode}.`, 'success');
+            }
+            
+            // Tutup modal
+            deleteModal.classList.add('hidden');
+            playerToDelete = null;
+        }
+
+        // Fungsi untuk memperbarui peringkat pemain setelah penghapusan
+        function updatePlayerRanks(mode) {
+            playerData[mode].forEach((player, index) => {
+                player.rank = index + 1;
+            });
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type) {
+            // Buat elemen notifikasi
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 4px;
+                font-weight: 600;
+                z-index: 3000;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                color: white;
+                background-color: ${type === 'success' ? '#4caf50' : '#f44336'};
+            `;
+            
+            // Tambahkan ke body
+            document.body.appendChild(notification);
+            
+            // Hapus notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Fungsi untuk edit pemain
+        function editPlayer(playerName, mode) {
+            playerToEdit = { name: playerName, mode: mode };
+            
+            // Cari data pemain
+            const player = playerData[mode].find(p => p.name === playerName);
+            
+            if (player) {
+                // Isi form edit dengan data pemain
+                editIgn.value = player.name;
+                editRegion.value = player.region;
+                editMode.value = mode;
+                editScore.value = parseInt(player.score);
+                editTier.value = player.tier;
+                editTierIcon.value = player.tierIcon;
+                editRegionColor.value = getRegionColor(player.region);
+                editPlayerColor.value = player.color;
+                
+                // Tampilkan section edit
+                showSection('edit-player');
+            }
+        }
+
+        // Fungsi untuk update pemain
+        function updatePlayer() {
+            if (!playerToEdit) return;
+            
+            const { name, mode } = playerToEdit;
+            
+            // Validasi form
+            if (!editIgn.value || !editRegion.value || !editMode.value || !editScore.value || !editTier.value || !editTierIcon.value) {
+                editMessage.textContent = 'Semua field wajib diisi!';
+                editMessage.style.color = '#ff5722';
+                return;
+            }
+            
+            // Cari indeks pemain dalam array
+            const playerIndex = playerData[mode].findIndex(player => player.name === name);
+            
+            if (playerIndex !== -1) {
+                // Perbarui data pemain
+                playerData[mode][playerIndex] = {
+                    ...playerData[mode][playerIndex],
+                    name: editIgn.value,
+                    region: editRegion.value,
+                    score: `${editScore.value} points`,
+                    tier: editTier.value,
+                    tierIcon: editTierIcon.value,
+                    color: editPlayerColor.value
+                };
+                
+                // Jika mode diubah, pindahkan pemain ke mode baru
+                if (editMode.value !== mode) {
+                    const player = playerData[mode][playerIndex];
+                    playerData[mode].splice(playerIndex, 1);
+                    playerData[editMode.value].push(player);
+                    updatePlayerRanks(mode);
+                    updatePlayerRanks(editMode.value);
+                } else {
+                    updatePlayerRanks(mode);
+                }
+                
+                // Perbarui tampilan
+                populatePlayerTable();
+                populatePlayerList();
+                
+                // Tampilkan pesan sukses
+                editMessage.textContent = `Data pemain berhasil diperbarui!`;
+                editMessage.style.color = '#4DD0E1';
+                
+                // Kembali ke halaman tier list setelah 2 detik
+                setTimeout(() => {
+                    showSection('tier');
+                    playerToEdit = null;
+                }, 2000);
+            }
+        }
+
+        // Fungsi untuk menampilkan section
+        function showSection(targetSection) {
+            for (const key in sections) {
+                sections[key].classList.add('hidden');
+            }
+            
+            sections[targetSection].classList.remove('hidden');
+            
+            document.querySelectorAll('.main-nav a, .nav-action').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            if (targetSection === 'tier') {
+                navTier.classList.add('active');
+            } else if (targetSection === 'info') {
+                navInfo.classList.add('active');
+            } else if (targetSection === 'add-player') {
+                navAddPlayer.classList.add('active');
+            }
+        }
+
+        // Event Listeners untuk sub-menu
+        subMenuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Update active class
+                subMenuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update active mode
+                activeMode = this.getAttribute('data-mode');
+                
+                // Perbarui tabel
+                populatePlayerTable();
+            });
+        });
+
+        // Event Listeners navigasi
+        navHome.addEventListener('click', () => showSection('tier'));
+        navTier.addEventListener('click', () => showSection('tier'));
+        navInfo.addEventListener('click', () => showSection('info'));
+        navAddPlayer.addEventListener('click', () => showSection('add-player'));
+
+        // Event listener untuk filter
+        filterTier.addEventListener('change', populatePlayerTable);
+        filterRegion.addEventListener('change', populatePlayerTable);
+        
+        // Event listener untuk reset filter
+        resetFilters.addEventListener('click', () => {
+            filterTier.value = 'all';
+            filterRegion.value = 'all';
+            populatePlayerTable();
+        });
+
+        // Event listener untuk modal hapus
+        cancelDeleteBtn.addEventListener('click', () => {
+            deleteModal.classList.add('hidden');
+            playerToDelete = null;
+        });
+        
+        confirmDeleteBtn.addEventListener('click', deletePlayer);
+
+        // Event listener untuk form edit
+        updatePlayerBtn.addEventListener('click', updatePlayer);
+        cancelEditBtn.addEventListener('click', () => {
+            showSection('tier');
+            playerToEdit = null;
+        });
+
+        // Event listener untuk form tambah
+        playerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const ign = document.getElementById('ign').value;
+            const region = document.getElementById('region').value;
+            const mode = document.getElementById('mode').value;
+            const tier = document.getElementById('tier-select').value;
+            const score = parseInt(document.getElementById('score').value);
+            
+            if (!ign || !region || !mode || !tier || !score) {
+                formMessage.textContent = 'Semua field wajib diisi!';
+                formMessage.style.color = '#ff5722';
+                return;
+            }
+            
+            // Cek apakah mode valid
+            if (!playerData[mode]) {
+                formMessage.textContent = 'Mode game tidak valid!';
+                formMessage.style.color = '#ff5722';
+                return;
+            }
+            
+            // Buat objek pemain baru
+            const newPlayer = {
+                rank: playerData[mode].length + 1,
+                name: ign,
+                score: `${score} points`,
+                region: region,
+                tier: tier,
+                tierIcon: tier === 'S' ? '🏆' : tier === 'A' ? '⭐' : tier === 'B' ? '🛡️' : '✅',
+                color: `#${Math.floor(Math.random()*16777215).toString(16)}`
+            };
+            
+            // Tambahkan pemain ke mode yang sesuai
+            playerData[mode].push(newPlayer);
+            
+            // Perbarui tampilan
+            populatePlayerTable();
+            populatePlayerList();
+            
+            formMessage.textContent = `Pemain ${ign} berhasil ditambahkan ke mode ${mode}!`;
+            formMessage.style.color = '#4DD0E1';
+            
+            playerForm.reset();
+            
+            setTimeout(() => {
+                showSection('tier');
+            }, 2000);
+        });
+
+        // Inisialisasi
+        populatePlayerTable();
+        populatePlayerList();
+        showSection('tier');
+    </script>
+</body>
+</html>
